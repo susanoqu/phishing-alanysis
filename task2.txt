@@ -1,0 +1,145 @@
+1. Sample Phishing Email
+For this exercise, we will use a common "Account Suspension" phishing email, purportedly from Microsoft.
+
+
+
+
+Subject: Urgent: Your Microsoft Account Requires Immediate Verification
+
+Email Body:
+
+Dear Microsoft Customer,
+
+We've detected unusual sign-in activity on your Microsoft account. For your security, we have temporarily restricted your account.
+
+To avoid permanent suspension, you must verify your account immediately.
+
+CLICK HERE TO VERIFY YOUR ACCOUNT
+
+This is an automated message. Please do not reply to this email. If you have any questions, visit our help page.
+
+Sincerely,
+The Microsoft Account Team
+
+
+
+
+
+
+2. Examine Sender's Email Address for Spoofing
+
+
+What we look for: The friendly name might look legitimate but the actual email address will be suspicious.
+
+Analysis: In this email, the sender's name might display as "Microsoft Support," but the actual email address is security-alert@notice-support.tech.
+
+Verdict: Spoofing Detected. Microsoft uses domains like @microsoft.com or @email.microsoft.com. The domain notice-support.tech is not owned by Microsoft and is a clear red flag.
+
+
+
+
+
+
+
+3. Check Email Headers for Discrepancies
+
+
+What to look for: Mismatches between the From header the Return-Path and the originating mail server.
+
+Sample Header Analysis:
+
+From: Microsoft Support <security-alert@notice-support.tech>
+
+Reply-To: no-reply@secure-server.xyz
+
+Received: from mailserver.unknownprovider.net ([192.168.5.10])
+
+Verdict: Discrepancies Found. The From address and Reply-To address are different and use non-Microsoft domains. The originating mail server (unknownprovider.net) is not a known Microsoft server.
+
+
+
+
+
+
+
+4. Identify Suspicious Links or Attachments
+What we look for: Hover over any link without clicking to see the true destination URL. Be wary of attachments, especially from unsolicited emails.
+
+Analysis: Hovering over the "CLICK HERE TO VERIFY YOUR ACCOUNT" button reveals the true URL: http://micr0soft-verification.secure-login.xyz/check.php
+
+Verdict: Suspicious Link Found. The link uses a misspelling of "Microsoft" (micr0soft with a zero) and points to a non-Microsoft domain (secure-login.xyz). The use of HTTP (not HTTPS) is also a major security risk.
+
+
+
+
+
+
+
+5. Look for Urgent or Threatening Language
+What to look for: Phrases designed to create panic and bypass rational thought.
+
+Analysis: The email uses several high-pressure tactics:
+
+"Urgent"
+
+"Requires Immediate Verification"
+
+"To avoid permanent suspension"
+
+Verdict: Urgent/Threatening Language Present. This is a classic social engineering tactic to make the user act quickly without thinking.
+
+
+
+
+
+
+
+
+
+6. Note Any Mismatched URLs
+What to look for: The hyperlink text says one thing, but the actual URL points somewhere completely different.
+
+Analysis: The link text is "CLICK HERE TO VERIFY YOUR ACCOUNT," which sounds benign. However, as discovered in step 4, the actual link points to micr0soft-verification.secure-login.xyz.
+
+Verdict: URL Mismatch Confirmed. This is a primary method used to trick users into visiting malicious websites.
+
+
+
+
+
+
+
+
+7. Verify Presence of Spelling or Grammar Errors
+What to look for: While modern phishing emails are often well-written, errors can still be a tell-tale sign.
+
+Analysis: This sample email is relatively clean grammatically. However, the use of "This is an automated message. Please do not reply..." is a common tactic in both legitimate and phishing emails, but its generic nature can be a minor red flag when combined with other factors.
+
+Verdict: No major errors in this sample, but this does not make it legitimate. Sophisticated phishing campaigns often have perfect grammar.
+
+
+
+
+
+
+
+
+
+
+
+8. Summary of Phishing Traits Found
+This sample email is a clear example of a phishing attempt, exhibiting multiple classic traits:
+
+Spoofed Sender Address: Uses a display name from a trusted company ("Microsoft Support") but a fraudulent email address.
+
+Suspicious Hyperlink: The link contains a misspelled brand name (micr0soft) and points to a deceptive, non-official domain.
+
+URL Mismatch: The clickable text does not match the dangerous destination URL.
+
+Urgent and Threatening Language: Creates a false sense of urgency and fear to provoke an impulsive action.
+
+Suspicious Domain: The use of non-standard domains (notice-support.tech, secure-login.xyz) for a major corporation is a definitive red flag.
+
+Unsecure Connection: The link uses HTTP, which does not encrypt data, making any information entered highly vulnerable.
+
+
